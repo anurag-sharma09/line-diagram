@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>One Line Neon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050711'/%3E%3Cpath d='M16 48 L48 48 L48 26 L32 14 L16 26 Z M16 26 L48 26' fill='none' stroke='%2322d3ee' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='48' r='5' fill='%2322d3ee'/%3E%3Ccircle cx='48' cy='48' r='5' fill='%2338bdf8'/%3E%3Ccircle cx='32' cy='14' r='5' fill='%23a855f7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-hidden">
+    <header id="hud-top" class="hud-top">
+      <div class="brand-group">
+        <button id="btn-levels" class="icon-pill" type="button" aria-label="Select Level">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span id="lbl-levels-btn" class="hide-xs">Levels</span>
+        </button>
+        <div class="title-block">
+          <span id="game-title" class="game-title">ONE LINE NEON</span>
+          <div class="level-meta">
+            <span id="lbl-level" class="level-badge">LEVEL 1</span>
+            <span id="lbl-edges" class="edges-badge">8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-lang" class="icon-btn" type="button" aria-label="Language">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"></path>
+          </svg>
+        </button>
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle Sound">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="status-strip" class="status-strip">
+      <div id="mechanics-pills" class="mechanics-pills"></div>
+      <div id="toast-banner" class="toast-banner hidden"></div>
+    </div>
+
+    <main id="stage-wrap" class="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+    </main>
+
+    <footer id="hud-bottom" class="hud-bottom">
+      <button id="btn-undo" class="ctrl-btn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 14L4 9l5-5"></path>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+        </svg>
+        <span id="lbl-undo">Undo</span>
+      </button>
+
+      <button id="btn-reset" class="ctrl-btn" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span id="lbl-reset">Reset</span>
+      </button>
+
+      <button id="btn-hint" class="ctrl-btn ctrl-hint" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6"></path>
+          <path d="M10 22h4"></path>
+          <path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0 0 12 2z"></path>
+        </svg>
+        <span id="lbl-hint">Hint</span>
+        <span id="hint-count-badge" class="hint-badge">3</span>
+      </button>
+    </footer>
+
+    <!-- Level Complete Overlay -->
+    <div id="modal-win" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-win-card">
+        <div class="modal-glow"></div>
+        <div class="win-icon">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 id="win-title" class="modal-title">LEVEL COMPLETE</h2>
+        <p id="win-subtitle" class="modal-sub">One-Stroke Master!</p>
+        <div class="win-stats">
+          <div class="stat-box">
+            <span id="win-moves-val" class="stat-val">8</span>
+            <span id="win-moves-lbl" class="stat-lbl">Moves</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-replay" class="btn-secondary" type="button">Replay</button>
+          <button id="btn-next" class="btn-primary" type="button">Next Level</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Out of Hints / Rewarded Ad Modal -->
+    <div id="modal-hints" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button id="btn-hints-close" class="modal-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <h2 id="hints-title" class="modal-title">NEED MORE HINTS?</h2>
+        <p id="hints-desc" class="modal-sub">Watch a short ad to get +2 free hints.</p>
+        <div class="modal-actions">
+          <button id="btn-hints-cancel" class="btn-secondary" type="button">Cancel</button>
+          <button id="btn-hints-watch" class="btn-primary btn-reward" type="button">Watch Ad (+2 Hints)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Select Modal -->
+    <div id="modal-levels" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-levels-card">
+        <div class="modal-header-row">
+          <h2 id="levels-title" class="modal-title">SELECT LEVEL</h2>
+          <button id="btn-levels-close" class="modal-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="levels-grid" class="levels-grid"></div>
+      </div>
+    </div>
+
+    <!-- Language Modal -->
+    <div id="modal-lang" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header-row">
+          <h2 class="modal-title">LANGUAGE</h2>
+          <button id="btn-lang-close" class="modal-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="lang-list" class="lang-list"></div>
+      </div>
+    </div>
+
+    <!-- Platform Pause Overlay -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2 id="pause-title" class="modal-title">PAUSED</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn-primary" type="button">Resume</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

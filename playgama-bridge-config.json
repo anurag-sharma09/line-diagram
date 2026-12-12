@@ -1,0 +1,19 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "preloadOnStart": "level_completed",
+      "placementFallback": "level_completed",
+      "placements": [
+        { "id": "level_completed" }
+      ]
+    },
+    "rewarded": {
+      "preloadOnStart": "free_hints",
+      "placementFallback": "free_hints",
+      "placements": [
+        { "id": "free_hints" }
+      ]
+    }
+  }
+}
